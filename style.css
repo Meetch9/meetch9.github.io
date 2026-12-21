@@ -1,0 +1,620 @@
+/* ==========================================================================
+   style.css — Mise en forme de la page de Lucas AMBS
+   Organisation du fichier :
+     1. Variables (couleurs, polices, espacements)
+     2. Base (réglages généraux)
+     3. Utilitaires (conteneur, lien d'évitement, couleur d'accent)
+     4. En-tête (hero)
+     5. Boutons
+     6. Sections
+     7. Terminal et traceroute
+     8. Cartes et étiquettes
+     9. Liens
+    10. Pied de page
+    11. Responsive (tablette et ordinateur)
+    12. Animations et préférences d'accessibilité
+   ========================================================================== */
+
+
+/* ---------- 1. Variables ----------
+   On définit les valeurs une seule fois ici. Pour changer une couleur sur
+   tout le site, il suffit de la modifier à cet endroit. */
+:root {
+  --bg: #ffffff;              /* fond principal : blanc */
+  --bg-soft: #f8fafc;         /* fond légèrement gris pour certaines zones */
+  --text: #0f172a;            /* texte principal (presque noir) */
+  --text-muted: #475569;      /* texte secondaire (gris foncé, contraste ≈ 7,5:1) */
+  --border: #e2e8f0;          /* bordures fines */
+  --accent: #4F46E5;          /* indigo : boutons, liens, mots clés (≈ 6,3:1 sur blanc) */
+  --accent-dark: #4338CA;     /* indigo plus foncé pour le survol */
+  --accent-soft: #eef2ff;     /* indigo très clair pour les fonds */
+
+  /* Polices du système : aucune police téléchargée depuis internet */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, "Liberation Mono", monospace;
+
+  --radius: 12px;             /* arrondi des coins */
+  --max-width: 960px;         /* largeur maximale du contenu */
+}
+
+
+/* ---------- 2. Base ---------- */
+
+/* border-box : la largeur d'un élément inclut ses marges intérieures et sa bordure */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;    /* défilement doux quand on clique sur un lien interne */
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* On enlève les marges par défaut des titres et paragraphes pour mieux les maîtriser */
+h1, h2, h3, p {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--accent);
+}
+
+/* Contour bien visible quand on navigue au clavier (touche Tab) */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+
+/* ---------- 3. Utilitaires ---------- */
+
+/* Conteneur centré qui limite la largeur du contenu */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;        /* centre horizontalement */
+  padding-inline: 1.25rem;    /* marge sur les côtés (mobile) */
+}
+
+/* Mots clés en indigo */
+.accent {
+  color: var(--accent);
+}
+
+/* Lien d'évitement : caché hors de l'écran, il apparaît quand il reçoit le focus */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  padding: 0.5rem 1rem;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+
+/* ---------- 4. En-tête (hero) ---------- */
+
+.hero {
+  padding-block: 4rem 3rem;
+  /* Fond quadrillé discret, façon papier millimétré / schéma réseau */
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 32px 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Sur mobile : photo au-dessus, texte en dessous */
+.hero__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.75rem;
+}
+
+/* Avatar rond : le monogramme est en dessous, la photo par-dessus */
+.avatar {
+  position: relative;
+  width: 128px;
+  height: 128px;
+  flex-shrink: 0;             /* empêche l'avatar de rétrécir */
+  border-radius: 50%;
+  background: var(--accent);
+  border: 4px solid var(--bg);
+  box-shadow: 0 0 0 2px var(--accent), 0 12px 30px rgba(79, 70, 229, 0.25);
+  overflow: hidden;
+}
+
+.avatar__initials {
+  position: absolute;
+  inset: 0;                   /* occupe tout l'espace de l'avatar */
+  display: grid;
+  place-items: center;        /* centre le texte */
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.avatar__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;          /* recadre la photo sans la déformer */
+}
+
+/* Petite ligne « invite de commande » au-dessus du nom */
+.prompt {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.hero__name {
+  font-size: 2.5rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.hero__tagline {
+  margin-top: 0.75rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.hero__intro {
+  margin-top: 0.75rem;
+  max-width: 36rem;
+  font-size: 1.125rem;
+  color: var(--text-muted);
+}
+
+.hero__actions {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;            /* les boutons passent à la ligne si besoin */
+  gap: 0.75rem;
+}
+
+
+/* ---------- 5. Boutons ---------- */
+
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;       /* forme de pilule */
+  border: 2px solid var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+}
+
+.btn--ghost {
+  background: var(--bg);
+  color: var(--accent);
+}
+
+.btn--ghost:hover {
+  background: var(--accent-soft);
+}
+
+.btn:hover {
+  transform: translateY(-2px); /* léger soulèvement au survol */
+}
+
+
+/* ---------- 6. Sections ---------- */
+
+.section {
+  padding-block: 3.5rem;
+}
+
+.section__title {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Numéro « 01. », « 02. »... devant les titres */
+.section__index {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--accent);
+  margin-right: 0.25rem;
+}
+
+
+/* ---------- 7. Terminal et traceroute ---------- */
+
+/* Fenêtre façon terminal, en version claire */
+.terminal {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+
+.terminal__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1rem;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #cbd5e1;
+}
+
+.terminal__title {
+  margin-left: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.terminal__body {
+  padding: 1.25rem 1rem 1.5rem;
+}
+
+.terminal__cmd,
+.terminal__info {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.terminal__info {
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+}
+
+/* La liste du traceroute : on retire les puces/numéros par défaut */
+.traceroute {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Chaque étape : numéro à gauche, contenu à droite */
+.hop {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+}
+
+/* Ligne verticale qui relie les étapes (dessinée avec un pseudo-élément) */
+.hop::before {
+  content: "";
+  position: absolute;
+  left: calc(1.125rem - 1px); /* centre de la pastille numérotée */
+  top: 2.25rem;
+  bottom: 0;
+  border-left: 2px dashed var(--border);
+}
+
+/* Pas de ligne après la dernière étape */
+.hop:last-child {
+  padding-bottom: 0;
+}
+
+.hop:last-child::before {
+  display: none;
+}
+
+/* Pastille ronde avec le numéro du hop */
+.hop__num {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: var(--bg);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.hop__date {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--accent);
+}
+
+.hop__title {
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  margin-top: 0.15rem;
+}
+
+/* Sous-titre (intitulé complet du BTS) sur sa propre ligne */
+.hop__sub {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.hop__place {
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+/* La destination est mise en avant en indigo */
+.hop--destination .hop__num {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.hop--destination .hop__content {
+  background: var(--accent-soft);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+}
+
+/* Curseur de terminal qui clignote */
+.cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 0.3em;
+  vertical-align: text-bottom;
+  background: var(--accent);
+  animation: clignote 1s steps(1) infinite;
+}
+
+@keyframes clignote {
+  50% { opacity: 0; }
+}
+
+
+/* ---------- 8. Cartes et étiquettes ---------- */
+
+/* Grille de cartes : 1 colonne sur mobile (2 colonnes plus bas, en responsive) */
+.cards {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  background: var(--bg);
+}
+
+.card__title {
+  font-size: 1.125rem;
+}
+
+.card__text {
+  margin-top: 0.35rem;
+  color: var(--text-muted);
+}
+
+/* Liste d'étiquettes, alignées et qui passent à la ligne */
+.tags {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text);
+}
+
+/* Le « # » devant chaque étiquette, en indigo */
+.tag::before {
+  content: "#";
+  color: var(--accent);
+  margin-right: 0.15rem;
+}
+
+.tag--accent {
+  background: var(--accent-soft);
+  border-color: #c7d2fe;
+  color: var(--accent-dark);
+}
+
+
+/* ---------- 9. Liens ---------- */
+
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+/* Lien présenté comme une carte cliquable */
+.link-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.link-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.12);
+}
+
+.link-card__label {
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+/* Flèche « → » ajoutée après le nom du lien */
+.link-card__label::after {
+  content: " →";
+  color: var(--accent);
+}
+
+.link-card__url {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--accent);
+}
+
+
+/* ---------- 10. Pied de page ---------- */
+
+.footer {
+  padding-block: 2rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg-soft);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+
+/* ---------- 11. Responsive ----------
+   On écrit d'abord le style mobile (ci-dessus), puis on l'adapte
+   aux écrans plus larges avec des « media queries ». */
+
+/* Tablette : à partir de 640 px de large */
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 2rem;
+  }
+
+  .cards,
+  .links {
+    grid-template-columns: repeat(2, 1fr); /* 2 colonnes */
+  }
+
+  .terminal__body {
+    padding: 1.5rem 1.75rem 1.75rem;
+  }
+}
+
+/* Ordinateur : à partir de 900 px de large */
+@media (min-width: 900px) {
+  .hero {
+    padding-block: 6rem 5rem;
+  }
+
+  /* Photo à gauche, texte à droite */
+  .hero__inner {
+    flex-direction: row;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .avatar {
+    width: 160px;
+    height: 160px;
+  }
+
+  .hero__name {
+    font-size: 3.5rem;
+  }
+
+  .hero__tagline {
+    font-size: 2.25rem;
+  }
+
+  .section {
+    padding-block: 4.5rem;
+  }
+
+  .section__title {
+    font-size: 1.875rem;
+  }
+}
+
+
+/* ---------- 12. Animations et préférences d'accessibilité ---------- */
+
+/* Ces classes ne sont utilisées que si script.js est chargé.
+   Sans JavaScript, les étapes restent toujours visibles. */
+.traceroute.js-anim .hop {
+  opacity: 0;
+  transform: translateX(-12px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.traceroute.js-anim .hop.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Si l'utilisateur a demandé moins d'animations dans son système,
+   on coupe toutes les animations et transitions. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

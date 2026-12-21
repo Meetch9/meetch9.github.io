@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<!-- lang="fr" : indique aux lecteurs d'écran et aux moteurs de recherche que la page est en français -->
+<html lang="fr">
+<head>
+  <!-- Encodage des caractères : indispensable pour les accents (é, è, à...) -->
+  <meta charset="UTF-8">
+  <!-- Adapte la largeur de la page à l'écran (indispensable pour le responsive sur mobile) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lucas AMBS · Du câble au code</title>
+  <!-- Description affichée par les moteurs de recherche sous le titre -->
+  <meta name="description" content="Lucas AMBS, administrateur systèmes et réseaux à Strasbourg, qui apprend à créer des logiciels avec l'IA.">
+  <!-- Icône de l'onglet : fichier local, aucune ressource externe -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- Feuille de style du site -->
+  <link rel="stylesheet" href="style.css">
+  <!-- defer : le script est lu après le HTML, donc il ne bloque pas l'affichage -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Lien d'évitement : permet aux utilisateurs du clavier d'aller directement au contenu -->
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <!-- ========== EN-TÊTE : photo, nom et accroche ========== -->
+  <header class="hero">
+    <div class="container hero__inner">
+
+      <!-- Avatar : le monogramme « LA » s'affiche si la photo est absente -->
+      <div class="avatar">
+        <span class="avatar__initials" aria-hidden="true">LA</span>
+        <img class="avatar__photo" src="images/photo.jpg" alt="Portrait de Lucas AMBS" width="160" height="160">
+      </div>
+
+      <div>
+        <!-- Petite ligne « terminal » décorative (aria-hidden : ignorée par les lecteurs d'écran) -->
+        <p class="prompt" aria-hidden="true">lucas@strasbourg:~$ whoami</p>
+        <!-- Le h1 est le titre principal : un seul par page -->
+        <h1 class="hero__name">Lucas AMBS</h1>
+        <p class="hero__tagline">Du câble au <span class="accent">code</span>.</p>
+        <p class="hero__intro">
+          <span class="accent">Administrateur systèmes et réseaux</span>,
+          j'apprends à créer des logiciels avec l'<span class="accent">IA</span>.
+        </p>
+        <!-- Boutons d'action vers les liens principaux -->
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="https://www.linkedin.com/in/lucas-ambs-6b3ab2227/" rel="noopener">LinkedIn</a>
+          <a class="btn btn--ghost" href="https://github.com/Meetch9" rel="noopener">GitHub</a>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ========== CONTENU PRINCIPAL ========== -->
+  <main id="contenu">
+
+    <!-- ----- Section 1 : le parcours, affiché comme un traceroute ----- -->
+    <section class="section container" aria-labelledby="titre-parcours">
+      <h2 id="titre-parcours" class="section__title">
+        <span class="section__index" aria-hidden="true">01.</span> Parcours
+      </h2>
+
+      <!-- Fenêtre façon terminal qui contient le traceroute -->
+      <div class="terminal">
+        <!-- Barre du haut avec les 3 pastilles (purement décorative) -->
+        <div class="terminal__bar" aria-hidden="true">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="terminal__title">bash — traceroute</span>
+        </div>
+
+        <div class="terminal__body">
+          <!-- La commande et sa première ligne de résultat -->
+          <p class="terminal__cmd"><span class="accent">$</span> traceroute lucas-ambs</p>
+          <p class="terminal__info">traceroute to claude-code (IA), 6 hops max</p>
+
+          <!-- Liste ORDONNÉE : chaque <li> est une étape (un « hop ») du parcours -->
+          <ol class="traceroute">
+
+            <li class="hop">
+              <span class="hop__num" aria-hidden="true">1</span>
+              <div class="hop__content">
+                <p class="hop__date"><time datetime="2021">2021</time></p>
+                <h3 class="hop__title">Formation professionnelle niveau bac</h3>
+                <p class="hop__place">AFPA Strasbourg</p>
+              </div>
+            </li>
+
+            <li class="hop">
+              <span class="hop__num" aria-hidden="true">2</span>
+              <div class="hop__content">
+                <p class="hop__date"><time datetime="2021">2021</time> – <time datetime="2022">2022</time></p>
+                <h3 class="hop__title">Stages</h3>
+                <p class="hop__place">RÉSEAU-NET (Strasbourg) et EBRA Services</p>
+              </div>
+            </li>
+
+            <li class="hop">
+              <span class="hop__num" aria-hidden="true">3</span>
+              <div class="hop__content">
+                <p class="hop__date"><time datetime="2022">2022</time> – <time datetime="2024">2024</time></p>
+                <h3 class="hop__title">BTS GMSI <span class="hop__sub">Gestionnaire en maintenance et support informatique</span></h3>
+                <p class="hop__place">En alternance chez HESS Automobile</p>
+              </div>
+            </li>
+
+            <li class="hop">
+              <span class="hop__num" aria-hidden="true">4</span>
+              <div class="hop__content">
+                <p class="hop__date"><time datetime="2024">2024</time> – <time datetime="2025">2025</time></p>
+                <h3 class="hop__title">Licence Administrateur Systèmes et Réseaux</h3>
+                <p class="hop__place">CESI Strasbourg, en alternance chez HESS Automobile · diplômé en septembre 2025</p>
+              </div>
+            </li>
+
+            <li class="hop">
+              <span class="hop__num" aria-hidden="true">5</span>
+              <div class="hop__content">
+                <p class="hop__date">depuis <time datetime="2026-02">février 2026</time></p>
+                <h3 class="hop__title">Administrateur Systèmes et Réseaux</h3>
+                <p class="hop__place">Diatem, Strasbourg</p>
+              </div>
+            </li>
+
+            <!-- Dernière étape : la destination, mise en avant en couleur d'accent -->
+            <li class="hop hop--destination">
+              <span class="hop__num" aria-hidden="true">6</span>
+              <div class="hop__content">
+                <p class="hop__date">destination · en cours<span class="cursor" aria-hidden="true"></span></p>
+                <h3 class="hop__title">Claude Code &amp; IA</h3>
+                <p class="hop__place">Apprendre à créer des logiciels avec l'IA</p>
+              </div>
+            </li>
+
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----- Section 2 : ce que j'apprends, sous forme d'étiquettes ----- -->
+    <section class="section container" aria-labelledby="titre-apprentissage">
+      <h2 id="titre-apprentissage" class="section__title">
+        <span class="section__index" aria-hidden="true">02.</span> Ce que j'apprends en ce moment
+      </h2>
+
+      <div class="cards">
+        <!-- Carte 1 : réseau et sécurité -->
+        <article class="card">
+          <h3 class="card__title">Réseau &amp; sécurité</h3>
+          <p class="card__text">Configuration de routeurs, firewalls, switchs et bornes Wi-Fi.</p>
+          <ul class="tags">
+            <li class="tag">Fortinet</li>
+            <li class="tag">Meraki</li>
+            <li class="tag">MikroTik</li>
+            <li class="tag">UniFi</li>
+            <li class="tag">Routeurs</li>
+            <li class="tag">Firewalls</li>
+            <li class="tag">Switchs</li>
+            <li class="tag">Wi-Fi</li>
+          </ul>
+        </article>
+
+        <!-- Carte 2 : apprentissage personnel -->
+        <article class="card">
+          <h3 class="card__title">À titre personnel</h3>
+          <p class="card__text">Créer des logiciels en m'appuyant sur l'intelligence artificielle.</p>
+          <ul class="tags">
+            <li class="tag tag--accent">IA</li>
+            <li class="tag tag--accent">Claude Code</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ----- Section 3 : liens ----- -->
+    <section class="section container" aria-labelledby="titre-liens">
+      <h2 id="titre-liens" class="section__title">
+        <span class="section__index" aria-hidden="true">03.</span> Me retrouver
+      </h2>
+
+      <ul class="links">
+        <li>
+          <a class="link-card" href="https://www.linkedin.com/in/lucas-ambs-6b3ab2227/" rel="noopener">
+            <span class="link-card__label">LinkedIn</span>
+            <span class="link-card__url">linkedin.com/in/lucas-ambs</span>
+          </a>
+        </li>
+        <li>
+          <a class="link-card" href="https://github.com/Meetch9" rel="noopener">
+            <span class="link-card__label">GitHub</span>
+            <span class="link-card__url">github.com/Meetch9</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- ========== PIED DE PAGE ========== -->
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="annee">2026</span> Lucas AMBS · Fait main en HTML, CSS et JavaScript.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
