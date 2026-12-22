@@ -7,11 +7,12 @@ logiciels avec l'IA. Site vitrine statique publié avec GitHub Pages : https://m
 
 | Fichier          | Rôle |
 |------------------|------|
-| `index.html`     | Contenu de la page : en-tête, parcours (traceroute), apprentissages, liens |
+| `index.html`     | Contenu de la page : en-tête, parcours (traceroute), compétences, apprentissages, diplômes et certifications, liens |
 | `style.css`      | Mise en forme : couleurs, polices système, responsive |
 | `script.js`      | Bonus facultatifs : animation du traceroute, secours si la photo manque, année du pied de page |
 | `favicon.svg`    | Icône de l'onglet « LA » |
 | `images/photo.jpg` | Photo de profil (carrée, environ 400 × 400 px) |
+| `images/badge-*.png` | Badges Claude Academy |
 
 Aucun framework, aucune étape de build, aucune ressource externe.
 

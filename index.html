@@ -32,8 +32,15 @@
       </div>
 
       <div>
-        <!-- Petite ligne « terminal » décorative (aria-hidden : ignorée par les lecteurs d'écran) -->
-        <p class="prompt" aria-hidden="true">lucas@strasbourg:~$ whoami</p>
+        <!-- Localisation : pictogramme « épingle de carte » dessiné en SVG + nom de la ville.
+             Le SVG est décoratif (aria-hidden), c'est le texte qui donne l'information. -->
+        <p class="location">
+          <svg class="location__icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+            <!-- Goutte avec un trou rond au centre ; fill="currentColor" reprend la couleur du texte (vert profond) -->
+            <path fill="currentColor" fill-rule="evenodd" d="M12 1.5a8 8 0 0 0-8 8c0 5.6 8 13 8 13s8-7.4 8-13a8 8 0 0 0-8-8zm0 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z"/>
+          </svg>
+          Strasbourg, France
+        </p>
         <!-- Le h1 est le titre principal : un seul par page -->
         <h1 class="hero__name">Lucas AMBS</h1>
         <p class="hero__tagline">Du câble au <span class="accent">code</span>.</p>
@@ -64,7 +71,8 @@
       <div class="terminal">
         <!-- Barre du haut avec les 3 pastilles (purement décorative) -->
         <div class="terminal__bar" aria-hidden="true">
-          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <!-- Les 3 pastilles macOS : fermer (rouge), réduire (orange), agrandir (vert) -->
+          <span class="dot dot--red"></span><span class="dot dot--orange"></span><span class="dot dot--green"></span>
           <span class="terminal__title">bash — traceroute</span>
         </div>
 
@@ -74,50 +82,51 @@
           <p class="terminal__info">traceroute to claude-code (IA), 6 hops max</p>
 
           <!-- Liste ORDONNÉE : chaque <li> est une étape (un « hop ») du parcours -->
+          <!-- Dans chaque étape : l'intitulé du poste, puis l'entreprise, puis la date -->
           <ol class="traceroute">
 
             <li class="hop">
               <span class="hop__num" aria-hidden="true">1</span>
               <div class="hop__content">
-                <p class="hop__date"><time datetime="2021">2021</time></p>
-                <h3 class="hop__title">Formation professionnelle niveau bac</h3>
-                <p class="hop__place">AFPA Strasbourg</p>
+                <h3 class="hop__title">Technicien informatique (Stage)</h3>
+                <p class="hop__place">RÉSEAU-NET, Strasbourg</p>
+                <p class="hop__date"><time datetime="2020">2020</time></p>
               </div>
             </li>
 
             <li class="hop">
               <span class="hop__num" aria-hidden="true">2</span>
               <div class="hop__content">
-                <p class="hop__date"><time datetime="2021">2021</time> – <time datetime="2022">2022</time></p>
-                <h3 class="hop__title">Stages</h3>
-                <p class="hop__place">RÉSEAU-NET (Strasbourg) et EBRA Services</p>
+                <h3 class="hop__title">Technicien informatique</h3>
+                <p class="hop__place">AFPA de Strasbourg</p>
+                <p class="hop__date"><time datetime="2021">2021</time></p>
               </div>
             </li>
 
             <li class="hop">
               <span class="hop__num" aria-hidden="true">3</span>
               <div class="hop__content">
-                <p class="hop__date"><time datetime="2022">2022</time> – <time datetime="2024">2024</time></p>
-                <h3 class="hop__title">BTS GMSI <span class="hop__sub">Gestionnaire en maintenance et support informatique</span></h3>
-                <p class="hop__place">En alternance chez HESS Automobile</p>
+                <h3 class="hop__title">Technicien de maintenance informatique (Stage)</h3>
+                <p class="hop__place">EBRA Services</p>
+                <p class="hop__date"><time datetime="2021">2021</time></p>
               </div>
             </li>
 
             <li class="hop">
               <span class="hop__num" aria-hidden="true">4</span>
               <div class="hop__content">
-                <p class="hop__date"><time datetime="2024">2024</time> – <time datetime="2025">2025</time></p>
-                <h3 class="hop__title">Licence Administrateur Systèmes et Réseaux</h3>
-                <p class="hop__place">CESI Strasbourg, en alternance chez HESS Automobile · diplômé en septembre 2025</p>
+                <h3 class="hop__title">Administrateur Systèmes et Réseaux (Alternance)</h3>
+                <p class="hop__place">Hess Automobile</p>
+                <p class="hop__date"><time datetime="2022">2022</time> – <time datetime="2025">2025</time></p>
               </div>
             </li>
 
             <li class="hop">
               <span class="hop__num" aria-hidden="true">5</span>
               <div class="hop__content">
-                <p class="hop__date">depuis <time datetime="2026-02">février 2026</time></p>
                 <h3 class="hop__title">Administrateur Systèmes et Réseaux</h3>
                 <p class="hop__place">Diatem, Strasbourg</p>
+                <p class="hop__date"><time datetime="2026">2026</time></p>
               </div>
             </li>
 
@@ -125,9 +134,9 @@
             <li class="hop hop--destination">
               <span class="hop__num" aria-hidden="true">6</span>
               <div class="hop__content">
-                <p class="hop__date">destination · en cours<span class="cursor" aria-hidden="true"></span></p>
                 <h3 class="hop__title">Claude Code &amp; IA</h3>
                 <p class="hop__place">Apprendre à créer des logiciels avec l'IA</p>
+                <p class="hop__date">destination · en cours<span class="cursor" aria-hidden="true"></span></p>
               </div>
             </li>
 
@@ -136,45 +145,146 @@
       </div>
     </section>
 
-    <!-- ----- Section 2 : ce que j'apprends, sous forme d'étiquettes ----- -->
-    <section class="section container" aria-labelledby="titre-apprentissage">
-      <h2 id="titre-apprentissage" class="section__title">
-        <span class="section__index" aria-hidden="true">02.</span> Ce que j'apprends en ce moment
+    <!-- ----- Section 2 : compétences acquises, classées Systèmes / Réseaux ----- -->
+    <section class="section container" aria-labelledby="titre-competences">
+      <h2 id="titre-competences" class="section__title">
+        <span class="section__index" aria-hidden="true">02.</span> Compétences acquises
       </h2>
 
       <div class="cards">
-        <!-- Carte 1 : réseau et sécurité -->
+
+        <!-- Carte « Systèmes » : liste des compétences, puis les outils en étiquettes -->
         <article class="card">
-          <h3 class="card__title">Réseau &amp; sécurité</h3>
-          <p class="card__text">Configuration de routeurs, firewalls, switchs et bornes Wi-Fi.</p>
+          <h3 class="card__title">Systèmes</h3>
+
+          <!-- Liste de compétences : <strong> met en valeur le domaine, la suite le détaille -->
+          <ul class="skills">
+            <li><strong>Rôles et services Windows Server</strong> : contrôleur de domaine, DNS, DHCP, serveurs de fichiers, d'impression et de messagerie</li>
+            <li><strong>Annuaire et identités</strong> : Active Directory, stratégies de groupe (GPO), droits d'accès, annuaire LDAP, environnement hybride Azure AD / Entra ID</li>
+            <li><strong>Authentification</strong> : authentification unique (SSO) et MFA</li>
+            <li><strong>Virtualisation</strong> : déploiement et administration de machines virtuelles, gestion de clusters, suivi des ressources des hyperviseurs</li>
+            <li><strong>Stockage et sauvegarde</strong> : environnements de stockage, sauvegarde et restauration des VM</li>
+            <li><strong>Supervision et support</strong> : monitoring de l'infrastructure, diagnostic et résolution d'incidents</li>
+          </ul>
+
+          <!-- Sous-titre des outils (h4 car il est à l'intérieur d'une carte en h3) -->
+          <h4 class="card__subtitle">Outils</h4>
           <ul class="tags">
-            <li class="tag">Fortinet</li>
-            <li class="tag">Meraki</li>
-            <li class="tag">MikroTik</li>
-            <li class="tag">UniFi</li>
-            <li class="tag">Routeurs</li>
-            <li class="tag">Firewalls</li>
-            <li class="tag">Switchs</li>
-            <li class="tag">Wi-Fi</li>
+            <li class="tag">Windows Server</li>
+            <li class="tag">Active Directory</li>
+            <li class="tag">Microsoft 365</li>
+            <li class="tag">Exchange</li>
+            <li class="tag">Intune</li>
+            <li class="tag">Google Workspace</li>
+            <li class="tag">Veeam Backup</li>
+            <li class="tag">Windows Server Backup</li>
+            <li class="tag">TrueNAS</li>
+            <li class="tag">GLPI</li>
           </ul>
         </article>
 
-        <!-- Carte 2 : apprentissage personnel -->
+        <!-- Carte « Réseaux » : même structure que la carte « Systèmes » -->
         <article class="card">
-          <h3 class="card__title">À titre personnel</h3>
-          <p class="card__text">Créer des logiciels en m'appuyant sur l'intelligence artificielle.</p>
+          <h3 class="card__title">Réseaux</h3>
+
+          <ul class="skills">
+            <li><strong>Architecture et conception réseau</strong> : plan d'adressage, VLAN, DHCP, topologie physique, interconnexions entre sites, datacenters et cloud, schémas d'architecture</li>
+            <li><strong>Routage et commutation</strong> : configuration de switchs, réseau local et commutation avancée, routage, MPLS, QoS, politiques de routage, redondance des liens</li>
+            <li><strong>Réseau étendu et SD-WAN</strong> : liens WAN intersites (fibre, ADSL, 4G/5G, MPLS), interconnexions opérateurs et contrats de service, VPN site à site et tunnels IPsec, déploiement et administration de solutions SD-WAN</li>
+            <li><strong>Wi-Fi et réseaux sans fil</strong> : conception de la couverture (étude de site, plans, puissance et canaux), déploiement des bornes et contrôleurs, configuration des SSID, VLAN et de l'authentification</li>
+            <li><strong>Sécurité réseau</strong> : pare-feux et politiques de filtrage, VPN SSL et IPsec, segmentation et NAC, détection et prévention d'intrusion, proxy, filtrage web et passerelle de messagerie</li>
+            <li><strong>Virtualisation réseau et load balancing</strong> : réseaux virtuels et hyperviseurs (vSwitch, VLAN, uplinks), réseaux de stockage, redondance des liens</li>
+            <li><strong>Cloud networking</strong> : conception de réseaux cloud, passerelles VPN et interconnexions dédiées, groupes de sécurité, pare-feux cloud et NAT</li>
+            <li><strong>Supervision et observabilité réseau</strong> : suivi des équipements, interfaces et services (SNMP, LLDP), centralisation des journaux et alertes, analyse des tendances et anticipation de la saturation, supervision proactive et seuils d'alerte</li>
+            <li><strong>Téléphonie IP</strong> : VLAN voix et flux RTP, administration des trunks SIP, configuration des téléphones IP et passerelles</li>
+          </ul>
+
+          <h4 class="card__subtitle">Constructeurs et outils</h4>
           <ul class="tags">
-            <li class="tag tag--accent">IA</li>
-            <li class="tag tag--accent">Claude Code</li>
+            <li class="tag">Cisco</li>
+            <li class="tag">ArubaOS</li>
+            <li class="tag">MikroTik</li>
+            <li class="tag">Ubiquiti</li>
+            <li class="tag">Dell</li>
+            <li class="tag">Fortinet</li>
+            <li class="tag">PRTG</li>
+            <li class="tag">3CX</li>
+            <li class="tag">Yealink</li>
+            <li class="tag">CUCM</li>
           </ul>
         </article>
+
       </div>
     </section>
 
-    <!-- ----- Section 3 : liens ----- -->
+    <!-- ----- Section 3 : ce que j'apprends en ce moment ----- -->
+    <section class="section container" aria-labelledby="titre-apprentissage">
+      <h2 id="titre-apprentissage" class="section__title">
+        <span class="section__index" aria-hidden="true">03.</span> Ce que j'apprends en ce moment
+      </h2>
+
+      <!-- Une seule carte : l'apprentissage personnel autour de l'IA -->
+      <article class="card card--accent">
+        <h3 class="card__title">À titre personnel</h3>
+        <p class="card__text">Créer des logiciels en m'appuyant sur l'intelligence artificielle.</p>
+        <ul class="tags">
+          <li class="tag tag--accent">IA</li>
+          <li class="tag tag--accent">Claude Code</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ----- Section 4 : diplômes et certifications ----- -->
+    <section class="section container" aria-labelledby="titre-diplomes">
+      <h2 id="titre-diplomes" class="section__title">
+        <span class="section__index" aria-hidden="true">04.</span> Diplômes et certifications
+      </h2>
+
+      <!-- Diplômes, du plus ancien au plus récent (liste ordonnée) -->
+      <h3 class="section__subtitle">Diplômes</h3>
+      <ol class="diplomas">
+        <li class="card">
+          <h4 class="card__title">Titre professionnel TAI (BAC)</h4>
+          <p class="card__text">Technicien d'Assistance en Informatique</p>
+          <p class="card__meta">AFPA Strasbourg · <time datetime="2021">2021</time></p>
+        </li>
+        <li class="card">
+          <h4 class="card__title">Brevet de technicien supérieur GMSI (BAC+2)</h4>
+          <p class="card__text">Gestionnaire en Maintenance et Support Informatique</p>
+          <p class="card__meta">CESI Strasbourg · <time datetime="2022">2022</time> – <time datetime="2024">2024</time></p>
+        </li>
+        <li class="card">
+          <h4 class="card__title">Licence ASR (BAC+3)</h4>
+          <p class="card__text">Administrateur Systèmes et Réseaux</p>
+          <p class="card__meta">CESI Strasbourg · <time datetime="2024">2024</time> – <time datetime="2025">2025</time></p>
+        </li>
+      </ol>
+
+      <!-- Certifications : le visuel du badge, puis son nom.
+           loading="lazy" : l'image n'est chargée que lorsqu'on s'en approche en défilant -->
+      <h3 class="section__subtitle">Certifications</h3>
+      <ul class="badges">
+        <li class="badge">
+          <img class="badge__img" src="images/badge-claude-101.png" alt="Badge Claude Academy « Claude 101 » décerné à Lucas" width="800" height="545" loading="lazy">
+          <div class="badge__body">
+            <h4 class="card__title">Claude 101</h4>
+            <p class="card__meta">Claude Academy · <time datetime="2026-12-03">2026</time></p>
+          </div>
+        </li>
+        <li class="badge">
+          <img class="badge__img" src="images/badge-claude-code-101.png" alt="Badge Claude Academy « Claude Code 101 » décerné à Lucas" width="800" height="545" loading="lazy">
+          <div class="badge__body">
+            <h4 class="card__title">Claude Code 101</h4>
+            <p class="card__meta">Claude Academy · <time datetime="2026-12-08">2026</time></p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ----- Section 5 : liens ----- -->
     <section class="section container" aria-labelledby="titre-liens">
       <h2 id="titre-liens" class="section__title">
-        <span class="section__index" aria-hidden="true">03.</span> Me retrouver
+        <span class="section__index" aria-hidden="true">05.</span> Me retrouver
       </h2>
 
       <ul class="links">

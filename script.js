@@ -36,7 +36,7 @@ const moinsAnimations = window.matchMedia('(prefers-reduced-motion: reduce)').ma
 if (traceroute && 'IntersectionObserver' in window && !moinsAnimations) {
   const hops = traceroute.querySelectorAll('.hop');
 
-  // Cette classe active le style « caché » défini dans style.css (section 12)
+  // Cette classe active le style « caché » défini dans style.css (section 13)
   traceroute.classList.add('js-anim');
 
   // L'observateur prévient quand le traceroute entre dans l'écran

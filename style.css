@@ -9,10 +9,11 @@
      6. Sections
      7. Terminal et traceroute
      8. Cartes et étiquettes
-     9. Liens
-    10. Pied de page
-    11. Responsive (tablette et ordinateur)
-    12. Animations et préférences d'accessibilité
+     9. Diplômes et certifications
+    10. Liens
+    11. Pied de page
+    12. Responsive (tablette et ordinateur)
+    13. Animations et préférences d'accessibilité
    ========================================================================== */
 
 
@@ -21,13 +22,19 @@
    tout le site, il suffit de la modifier à cet endroit. */
 :root {
   --bg: #ffffff;              /* fond principal : blanc */
-  --bg-soft: #f8fafc;         /* fond légèrement gris pour certaines zones */
-  --text: #0f172a;            /* texte principal (presque noir) */
-  --text-muted: #475569;      /* texte secondaire (gris foncé, contraste ≈ 7,5:1) */
-  --border: #e2e8f0;          /* bordures fines */
-  --accent: #4F46E5;          /* indigo : boutons, liens, mots clés (≈ 6,3:1 sur blanc) */
-  --accent-dark: #4338CA;     /* indigo plus foncé pour le survol */
-  --accent-soft: #eef2ff;     /* indigo très clair pour les fonds */
+  --bg-soft: #F2F6F3;         /* fond secondaire : vert très pâle */
+  --text: #202832;            /* texte principal : anthracite */
+  --text-muted: #4C5661;      /* texte secondaire : anthracite éclairci */
+  --border: #DEE7E0;          /* bordures : gris vert */
+
+  /* Les trois verts du site */
+  --accent: #668575;          /* vert sauge, couleur principale : boutons, contours, GRANDS textes */
+  --accent-light: #89A995;    /* vert clair, couleur secondaire : décorations uniquement */
+  --accent-dark: #486858;     /* vert profond : survol des boutons et PETITS textes en couleur */
+
+  /* Pourquoi un vert plus foncé pour les petits textes ? Le vert sauge sur blanc a un
+     contraste d'environ 4:1. C'est assez pour un grand texte (3:1 demandé), mais pas pour
+     un petit (4,5:1 demandé). Le vert profond atteint environ 6:1. */
 
   /* Polices du système : aucune police téléchargée depuis internet */
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -62,7 +69,7 @@ body {
 }
 
 /* On enlève les marges par défaut des titres et paragraphes pour mieux les maîtriser */
-h1, h2, h3, p {
+h1, h2, h3, h4, p {
   margin: 0;
 }
 
@@ -72,7 +79,7 @@ img {
 }
 
 a {
-  color: var(--accent);
+  color: var(--accent-dark);
 }
 
 /* Contour bien visible quand on navigue au clavier (touche Tab) */
@@ -93,9 +100,10 @@ a {
   padding-inline: 1.25rem;    /* marge sur les côtés (mobile) */
 }
 
-/* Mots clés en indigo */
+/* Mots clés en vert */
 .accent {
-  color: var(--accent);
+  color: var(--accent-dark);
+  font-weight: 600;           /* demi-gras : le mot ressort sans compter sur la seule couleur */
 }
 
 /* Lien d'évitement : caché hors de l'écran, il apparaît quand il reçoit le focus */
@@ -104,7 +112,7 @@ a {
   left: 1rem;
   top: -3rem;
   padding: 0.5rem 1rem;
-  background: var(--accent);
+  background: var(--accent-dark);
   color: #fff;
   border-radius: 8px;
   z-index: 10;
@@ -145,7 +153,7 @@ a {
   border-radius: 50%;
   background: var(--accent);
   border: 4px solid var(--bg);
-  box-shadow: 0 0 0 2px var(--accent), 0 12px 30px rgba(79, 70, 229, 0.25);
+  box-shadow: 0 0 0 2px var(--accent), 0 12px 30px rgba(72, 104, 88, 0.25);
   overflow: hidden;
 }
 
@@ -168,12 +176,24 @@ a {
   object-fit: cover;          /* recadre la photo sans la déformer */
 }
 
-/* Petite ligne « invite de commande » au-dessus du nom */
-.prompt {
+/* Localisation au-dessus du nom : petite pastille vert pâle avec l'épingle */
+.location {
+  display: inline-flex;       /* aligne l'icône et le texte sur une même ligne */
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+  padding: 0.25rem 0.75rem 0.25rem 0.55rem;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--accent-dark);
   font-family: var(--font-mono);
   font-size: 0.875rem;
-  color: var(--text-muted);
-  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+/* L'épingle ne doit jamais être écrasée si la place manque */
+.location__icon {
+  flex-shrink: 0;
 }
 
 .hero__name {
@@ -187,6 +207,12 @@ a {
   font-size: 1.75rem;
   font-weight: 700;
   letter-spacing: -0.01em;
+}
+
+/* Grand texte : on peut utiliser le vert sauge ici */
+.hero__tagline .accent {
+  color: var(--accent);
+  font-weight: inherit;       /* garde le gras de l'accroche */
 }
 
 .hero__intro {
@@ -212,8 +238,8 @@ a {
   border-radius: 999px;       /* forme de pilule */
   border: 2px solid var(--accent);
   font-family: var(--font-mono);
-  font-size: 0.9375rem;
-  font-weight: 600;
+  font-size: 1.1875rem;       /* 19 px en gras : assez grand pour du blanc sur vert sauge */
+  font-weight: 700;
   text-decoration: none;
   transition: background-color 0.2s, color 0.2s, transform 0.2s;
 }
@@ -223,18 +249,17 @@ a {
   color: #fff;
 }
 
-.btn--primary:hover {
+/* Survol : les deux boutons passent en vert profond */
+.btn--primary:hover,
+.btn--ghost:hover {
   background: var(--accent-dark);
   border-color: var(--accent-dark);
+  color: #fff;
 }
 
 .btn--ghost {
   background: var(--bg);
-  color: var(--accent);
-}
-
-.btn--ghost:hover {
-  background: var(--accent-soft);
+  color: var(--accent-dark);
 }
 
 .btn:hover {
@@ -257,7 +282,7 @@ a {
 .section__index {
   font-family: var(--font-mono);
   font-size: 1rem;
-  color: var(--accent);
+  color: var(--accent-dark);
   margin-right: 0.25rem;
 }
 
@@ -269,7 +294,7 @@ a {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--bg);
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 10px 30px rgba(32, 40, 50, 0.06);
   overflow: hidden;
 }
 
@@ -286,7 +311,20 @@ a {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #cbd5e1;
+  background: #cbd5e1;        /* gris par défaut */
+}
+
+/* Couleurs officielles des boutons de fenêtre macOS */
+.dot--red {
+  background: #FF5F57;
+}
+
+.dot--orange {
+  background: #FEBC2E;
+}
+
+.dot--green {
+  background: #28C840;
 }
 
 .terminal__title {
@@ -334,7 +372,7 @@ a {
   left: calc(1.125rem - 1px); /* centre de la pastille numérotée */
   top: 2.25rem;
   bottom: 0;
-  border-left: 2px dashed var(--border);
+  border-left: 2px dashed var(--accent-light);
 }
 
 /* Pas de ligne après la dernière étape */
@@ -355,30 +393,22 @@ a {
   border-radius: 50%;
   border: 2px solid var(--accent);
   background: var(--bg);
-  color: var(--accent);
+  color: var(--accent-dark);
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: 0.875rem;
 }
 
 .hop__date {
+  margin-top: 0.15rem;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
-  color: var(--accent);
+  color: var(--accent-dark);
 }
 
 .hop__title {
   font-size: 1.0625rem;
   line-height: 1.35;
-  margin-top: 0.15rem;
-}
-
-/* Sous-titre (intitulé complet du BTS) sur sa propre ligne */
-.hop__sub {
-  display: block;
-  font-size: 0.875rem;
-  font-weight: 400;
-  color: var(--text-muted);
 }
 
 .hop__place {
@@ -387,15 +417,16 @@ a {
   margin-top: 0.15rem;
 }
 
-/* La destination est mise en avant en indigo */
+/* La destination est mise en avant en vert */
 .hop--destination .hop__num {
-  background: var(--accent);
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
   color: #fff;
-  box-shadow: 0 0 0 4px var(--accent-soft);
+  box-shadow: 0 0 0 4px var(--bg-soft);
 }
 
 .hop--destination .hop__content {
-  background: var(--accent-soft);
+  background: var(--bg-soft);
   border-radius: 10px;
   padding: 0.75rem 1rem;
 }
@@ -440,6 +471,53 @@ a {
   color: var(--text-muted);
 }
 
+/* Variante mise en avant (section « Ce que j'apprends ») : fond vert très pâle */
+.card--accent {
+  background: var(--bg-soft);
+  border-color: var(--accent-light);
+}
+
+/* Sous-titre « Outils » à l'intérieur d'une carte */
+.card__subtitle {
+  margin: 1.25rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;  /* écrit en majuscules sans changer le HTML */
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+/* Liste des compétences : une flèche verte à la place de la puce */
+.skills {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.skills li {
+  position: relative;
+  padding-left: 1.25rem;      /* laisse la place à la flèche */
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+/* La flèche « ▸ » est ajoutée en CSS, elle n'est pas lue comme du texte important */
+.skills li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: var(--accent-dark);
+  font-family: var(--font-mono);
+}
+
+.skills strong {
+  color: var(--text);         /* le domaine ressort en noir */
+  font-weight: 600;
+}
+
 /* Liste d'étiquettes, alignées et qui passent à la ligne */
 .tags {
   list-style: none;
@@ -460,21 +538,70 @@ a {
   color: var(--text);
 }
 
-/* Le « # » devant chaque étiquette, en indigo */
+/* Le « # » devant chaque étiquette, en vert */
 .tag::before {
   content: "#";
-  color: var(--accent);
+  color: var(--accent-dark);
   margin-right: 0.15rem;
 }
 
 .tag--accent {
-  background: var(--accent-soft);
-  border-color: #c7d2fe;
+  background: var(--bg-soft);
+  border-color: var(--accent-light);
   color: var(--accent-dark);
 }
 
 
-/* ---------- 9. Liens ---------- */
+/* ---------- 9. Diplômes et certifications ---------- */
+
+/* Sous-titres « Diplômes » et « Certifications » */
+.section__subtitle {
+  margin-bottom: 0.75rem;
+  font-size: 1.125rem;
+}
+
+/* Les deux listes sont des grilles : 1 colonne sur mobile */
+.diplomas,
+.badges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.25rem;
+}
+
+/* Espace entre les diplômes et le sous-titre « Certifications » */
+.diplomas {
+  margin-bottom: 2.25rem;
+}
+
+/* Lieu et année, en police « terminal » verte comme dans le traceroute */
+.card__meta {
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--accent-dark);
+}
+
+/* Carte d'un badge : l'image en haut, le texte en dessous */
+.badge {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  overflow: hidden;           /* l'image suit les coins arrondis de la carte */
+}
+
+.badge__img {
+  width: 100%;
+  height: auto;               /* garde les proportions de l'image */
+}
+
+.badge__body {
+  padding: 1rem 1.5rem 1.25rem;
+}
+
+
+/* ---------- 10. Liens ---------- */
 
 .links {
   list-style: none;
@@ -499,7 +626,7 @@ a {
 .link-card:hover {
   border-color: var(--accent);
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.12);
+  box-shadow: 0 10px 24px rgba(72, 104, 88, 0.12);
 }
 
 .link-card__label {
@@ -510,17 +637,17 @@ a {
 /* Flèche « → » ajoutée après le nom du lien */
 .link-card__label::after {
   content: " →";
-  color: var(--accent);
+  color: var(--accent-dark);
 }
 
 .link-card__url {
   font-family: var(--font-mono);
   font-size: 0.875rem;
-  color: var(--accent);
+  color: var(--accent-dark);
 }
 
 
-/* ---------- 10. Pied de page ---------- */
+/* ---------- 11. Pied de page ---------- */
 
 .footer {
   padding-block: 2rem;
@@ -533,7 +660,7 @@ a {
 }
 
 
-/* ---------- 11. Responsive ----------
+/* ---------- 12. Responsive ----------
    On écrit d'abord le style mobile (ci-dessus), puis on l'adapte
    aux écrans plus larges avec des « media queries ». */
 
@@ -543,7 +670,7 @@ a {
     padding-inline: 2rem;
   }
 
-  .cards,
+  .badges,
   .links {
     grid-template-columns: repeat(2, 1fr); /* 2 colonnes */
   }
@@ -586,10 +713,21 @@ a {
   .section__title {
     font-size: 1.875rem;
   }
+
+  /* Cartes de compétences côte à côte seulement sur grand écran,
+     car leur contenu est long et serait trop serré sur tablette */
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Les 3 diplômes sur une seule ligne */
+  .diplomas {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 
-/* ---------- 12. Animations et préférences d'accessibilité ---------- */
+/* ---------- 13. Animations et préférences d'accessibilité ---------- */
 
 /* Ces classes ne sont utilisées que si script.js est chargé.
    Sans JavaScript, les étapes restent toujours visibles. */
